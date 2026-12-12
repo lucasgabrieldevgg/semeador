@@ -258,3 +258,28 @@ html.anim-pending:not(.anim-ready) .cartao{animation-play-state:paused}
   .marca img,.barra i,.principal::after{animation:none!important}
   .pagina::before{animation:none!important;transform:scaleX(1)}
 }
+
+/* ===== vida visível na primeira tela: "broto" =====
+   Diagnóstico: o único movimento contínuo era a logo de 22px
+   balançando ±4° no topo — invisível na prática. Agora um caule
+   verde cresce e recolhe sob o topo (largura toda), a logo maior
+   balança como broto no vento, o capítulo ativo pulsa e a linha da
+   página se redesenha em loop. Leitura intocada: tudo é moldura. */
+.topo{position:sticky}
+.topo::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:3px;
+  background:linear-gradient(90deg,var(--acc),#4ade80,var(--acc));
+  transform-origin:0 50%;animation:sem-caule-loop 3.6s ease-in-out infinite;pointer-events:none}
+@keyframes sem-caule-loop{0%{transform:scaleX(0)}45%,75%{transform:scaleX(1)}100%{transform:scaleX(0)}}
+@keyframes sem-broto{0%,100%{transform:rotate(-8deg) translateY(1px)}50%{transform:rotate(8deg) translateY(-3px)}}
+.marca img{animation:sem-broto 2.9s ease-in-out infinite}
+@media(max-width:640px){.marca img{width:30px;height:30px}}
+.cap.on{animation:sem-cap-pulse 2.2s ease-in-out infinite}
+@keyframes sem-cap-pulse{0%,100%{transform:scale(1);box-shadow:0 0 0 0 color-mix(in srgb,var(--acc) 45%,transparent)}50%{transform:scale(1.14);box-shadow:0 0 0 6px transparent}}
+.pagina::before{height:4px;animation:sem-caule-loop 4.4s ease-in-out infinite}
+@keyframes sem-sheen{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
+@media (hover:none){.principal::after{animation-duration:3.4s}}
+@media (prefers-reduced-motion:reduce){
+  .topo::after,.marca img,.cap.on{animation:none!important}
+  .topo::after{transform:scaleX(1)}
+  .pagina::before{animation:none!important;transform:scaleX(1)}
+}
