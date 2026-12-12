@@ -4,11 +4,11 @@
 
 <img src="public/logo.svg" width="84" alt="Semeador logo" />
 
-# Semeador
+# Semeador (Sower)
 
 </div>
 
-[![testes](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml)
+[![tests](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml)
 
 **Read the Bible every day.** Multiple public-domain translations, personalized reading goal, streak, optional XP with a theme shop, and works offline. Install it on your phone (PWA — no APK download needed, the site itself becomes the app).
 
