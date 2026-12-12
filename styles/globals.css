@@ -225,3 +225,36 @@ main>*:nth-child(4){animation-delay:210ms}main>*:nth-child(n+5){animation-delay:
 .livros .lv:nth-child(2){animation-delay:30ms}.livros .lv:nth-child(3){animation-delay:60ms}
 .livros .lv:nth-child(4){animation-delay:90ms}.livros .lv:nth-child(n+5){animation-delay:120ms}
 @media (prefers-reduced-motion:reduce){.capitulos .cap,.livros .lv{animation:none!important}}
+
+/* ===== mobile motion fix: visible on touch, not only on hover ===== */
+.marca img,.bola{flex:none;aspect-ratio:1}
+button svg,a svg{flex-shrink:0}
+html.anim-pending:not(.anim-ready) main>*,html.anim-pending:not(.anim-ready) .pagina,
+html.anim-pending:not(.anim-ready) .versos .verso,html.anim-pending:not(.anim-ready) .w,
+html.anim-pending:not(.anim-ready) .cartao{animation-play-state:paused}
+@keyframes sem-broto{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-1px)}}
+.marca img{transform-origin:50% 90%;animation:sem-broto 3.6s ease-in-out infinite}
+@keyframes sem-sheen{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
+@media (hover:none){
+  .principal::after{animation:sem-sheen 4.4s ease-in-out infinite}
+  .cartao:active,.lv:active,.cap:active{transform:scale(.97)}
+}
+@media (max-width:640px){
+  main>*{animation-duration:.85s}
+  main>*:nth-child(2){animation-delay:110ms}main>*:nth-child(3){animation-delay:220ms}
+  main>*:nth-child(4){animation-delay:330ms}main>*:nth-child(n+5){animation-delay:400ms}
+  @keyframes sem-nasce{from{opacity:0;transform:translateY(26px)}to{opacity:1;transform:none}}
+  .pagina{animation-duration:.9s}
+  .pagina::before{animation-duration:1.3s}
+  .versos .verso{animation-duration:.75s}
+  .versos .verso:nth-child(2){animation-delay:70ms}.versos .verso:nth-child(3){animation-delay:140ms}
+  .versos .verso:nth-child(4){animation-delay:210ms}.versos .verso:nth-child(5){animation-delay:280ms}
+  .versos .verso:nth-child(n+6){animation-delay:340ms}
+  .aba.on::after{animation:sem-caule .5s var(--ease) both}
+}
+@media (prefers-reduced-motion:reduce){
+  @keyframes sem-rm-fade{from{opacity:0}to{opacity:1}}
+  main>*,.pagina,.versos .verso,.w,.cartao,.painel,.grade .cartao.m,.capitulos .cap,.livros .lv{animation:sem-rm-fade .4s ease-out both!important;animation-duration:.4s!important;animation-iteration-count:1!important;animation-delay:0ms!important}
+  .marca img,.barra i,.principal::after{animation:none!important}
+  .pagina::before{animation:none!important;transform:scaleX(1)}
+}
