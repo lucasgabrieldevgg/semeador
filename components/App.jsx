@@ -206,7 +206,7 @@ export default function App(){
       {xpState.modo&&<span className="xp">⚡{xpState.total}</span>}
     </header>
 
-    {vista==='ler'&&<main className="leitura">
+    {vista==='ler'&&<main key="ler" className="leitura">
       <div className="cabecalhoLivro">
         <div>
           <button className="escolha" onClick={()=>setPainel(painel==='livros'?'':'livros')}>{nomeAtual} {ref.cap} ▾</button>
@@ -235,7 +235,7 @@ export default function App(){
       </div>}
 
       <div className="capitulos">
-        {texto&&texto.chapters.map(ch=><button key={ch.chapter} className={'cap'+(ch.chapter===ref.cap?' on':'')} onClick={()=>vaiPara(ref.ab,ch.chapter)}>{ch.chapter}</button>)}
+        {texto&&texto.chapters.map((ch,ci)=><button key={ch.chapter} style={{animationDelay:Math.min(ci,14)*28+'ms'}} className={'cap'+(ch.chapter===ref.cap?' on':'')} onClick={()=>vaiPara(ref.ab,ch.chapter)}>{ch.chapter}</button>)}
         {!texto&&!erroCap&&<p className="mudo">carregando capítulo…</p>}
         {erroCap&&<p className="erro">{erroCap}</p>}
       </div>
@@ -259,7 +259,7 @@ export default function App(){
       </article>}
     </main>}
 
-    {vista==='hoje'&&<main className="w">
+    {vista==='hoje'&&<main key="hoje" className="w">
       <h2>Hoje</h2>
       <p className="sub">{new Date().toLocaleDateString('pt-BR',{weekday:'long',day:'numeric',month:'long'})}</p>
       <div className="cartao">
@@ -290,7 +290,7 @@ export default function App(){
       </div>}
     </main>}
 
-    {vista==='busca'&&<main className="w">
+    {vista==='busca'&&<main key="busca" className="w">
       <h2>Buscar</h2>
       <p className="sub">em {tr.nome}{tr.lingua!=='Português'?' ('+tr.lingua+')':''}</p>
       <div className="linha">
@@ -310,7 +310,7 @@ export default function App(){
       </div>
     </main>}
 
-    {vista==='loja'&&xpState.modo&&<main className="w">
+    {vista==='loja'&&xpState.modo&&<main key="loja" className="w">
       <h2>Loja</h2>
       <p className="sub">⚡ {xpState.total} XP · capas mudam a cor de destaque e o ícone do app</p>
       <div className="capas">
@@ -326,7 +326,7 @@ export default function App(){
       </div>
     </main>}
 
-    {vista==='config'&&<main className="w">
+    {vista==='config'&&<main key="config" className="w">
       <h2>Ajustes</h2>
       <div className="cartao">
         <h3>Aparência</h3>
@@ -376,7 +376,7 @@ export default function App(){
       <p className="mudo cent">🌱 Semeador · feito pra semear todo dia</p>
     </main>}
 
-    <div className={'toast'+(toast?' on':'')}>{toast}</div>
+    <div className={'toast'+(toast?' on':'')} role="status" aria-live="polite">{toast}</div>
   </div>;
 }
 
