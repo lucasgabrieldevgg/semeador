@@ -229,9 +229,6 @@ main>*:nth-child(4){animation-delay:210ms}main>*:nth-child(n+5){animation-delay:
 /* ===== mobile motion fix: visible on touch, not only on hover ===== */
 .marca img,.bola{flex:none;aspect-ratio:1}
 button svg,a svg{flex-shrink:0}
-html.anim-pending:not(.anim-ready) main>*,html.anim-pending:not(.anim-ready) .pagina,
-html.anim-pending:not(.anim-ready) .versos .verso,html.anim-pending:not(.anim-ready) .w,
-html.anim-pending:not(.anim-ready) .cartao{animation-play-state:paused}
 @keyframes sem-broto{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(5deg) translateY(-1px)}}
 .marca img{transform-origin:50% 90%;animation:sem-broto 3.6s ease-in-out infinite}
 @keyframes sem-sheen{0%,55%{transform:translateX(-130%)}85%,100%{transform:translateX(130%)}}
@@ -293,3 +290,14 @@ html.anim-pending:not(.anim-ready) .cartao{animation-play-state:paused}
 @keyframes sem-folha-viaja{from{transform:translateX(2px) rotate(-14deg)}to{transform:translateX(calc(100vw - 16px)) rotate(24deg)}}
 @media(max-width:640px){.marca img{width:34px;height:34px}}
 @media (prefers-reduced-motion:reduce){.topo::before{animation:none!important}}
+
+/* ===== causa raiz do congelamento no celular (2026-12-12) =====
+   Nenhum loop depende de classe JS/rAF/timer: o gate de pausa
+   foi removido (se a liberação falhasse no webview, a entrada —
+   e loops que compartilham a classe — pausava p/ sempre).
+   Entradas usam só animation-delay CSS (já existente) e reveal
+   nasce visível. Loops da primeira dobra rodam explicitamente
+   fora de reduced-motion; em reduce as regras acima desligam. */
+@media (prefers-reduced-motion: no-preference){
+  .topo::after,.topo::before,.marca img,.cap.on,.pagina::before,.principal::after{animation-play-state:running}
+}
