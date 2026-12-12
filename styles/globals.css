@@ -130,3 +130,32 @@ html{scrollbar-color:var(--borda) transparent;scrollbar-width:thin}
 .cartao,.pagina{animation:fadeUpS .45s ease-out both}
 .aba,.mini,.principal,.escolha,.escolhe{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
 .aba:active,.mini:active,.principal:active,.lv:active,.cap:active{transform:scale(.97)}
+
+/* ===== refinamento UX: alvos 44px, inputs 16px, estados, contraste ===== */
+:root{--ease:cubic-bezier(.22,1,.36,1)}
+html,body{overflow-x:hidden}
+h2,h3{text-wrap:balance} p{text-wrap:pretty}
+.aba{min-height:44px;display:inline-flex;align-items:center;transition:background-color .16s var(--ease),color .16s var(--ease),transform .12s var(--ease)}
+.aba:hover{background:var(--suave);color:var(--tx)} .aba:active{transform:scale(.98)}
+.escolha,.principal,.escolhe,.mini{min-height:44px;display:inline-flex;align-items:center;justify-content:center}
+.fechar{min-height:44px;padding:8px 12px}
+.cap{min-width:44px;height:44px}
+.navCap button{width:44px;height:44px}
+.lv{min-height:44px}
+.td{min-height:44px}
+.principal:active,.mini:active,.escolhe:active{transform:scale(.98)}
+.principal:disabled,.mini:disabled{opacity:.6}
+.lv.on,.cap.on{background:#15803d;border-color:#15803d;color:#fff}
+.app.escuro .erro,.app.escuro .perigo{color:#f87171}
+.linha input,.nat{font-size:16px;min-height:44px}
+input::placeholder{color:var(--mut);opacity:1}
+.chave{width:52px;height:44px}
+.chave i{top:8px;bottom:8px}
+.chave i::before{top:5px}
+.chave input:checked+i::before{transform:translateX(24px)}
+.chave input:focus-visible+i{outline:2px solid var(--acc);outline-offset:2px}
+.verso:focus-visible,.resultados .res:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+.pagina{max-width:68ch;margin-inline:auto}
+.toast{font-size:14px}
+@media(max-width:480px){main{padding-left:12px;padding-right:12px}.topo{padding-left:10px;padding-right:10px}}
+

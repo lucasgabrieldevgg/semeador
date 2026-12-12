@@ -197,11 +197,11 @@ export default function App(){
         <header className="topo">
       <span className="marca"><img src="/logo.svg" alt="" width="24" height="24"/><span>Semeador</span></span>
       <nav>
-        <button className={'aba'+(vista==='ler'?' on':'')} onClick={()=>setVista('ler')}>Ler</button>
-        <button className={'aba'+(vista==='hoje'?' on':'')} onClick={()=>setVista('hoje')}>Hoje{st>0&&<b> 🔥{st}</b>}</button>
-        <button className={'aba'+(vista==='busca'?' on':'')} onClick={()=>setVista('busca')}>Buscar</button>
-        {xpState.modo&&<button className={'aba'+(vista==='loja'?' on':'')} onClick={()=>setVista('loja')}>Loja</button>}
-        <button className={'aba'+(vista==='config'?' on':'')} onClick={()=>setVista('config')}>Ajustes</button>
+        <button aria-current={vista==='ler'?'page':undefined} className={'aba'+(vista==='ler'?' on':'')} onClick={()=>setVista('ler')}>Ler</button>
+        <button aria-current={vista==='hoje'?'page':undefined} className={'aba'+(vista==='hoje'?' on':'')} onClick={()=>setVista('hoje')}>Hoje{st>0&&<b> 🔥{st}</b>}</button>
+        <button aria-current={vista==='busca'?'page':undefined} className={'aba'+(vista==='busca'?' on':'')} onClick={()=>setVista('busca')}>Buscar</button>
+        {xpState.modo&&<button aria-current={vista==='loja'?'page':undefined} className={'aba'+(vista==='loja'?' on':'')} onClick={()=>setVista('loja')}>Loja</button>}
+        <button aria-current={vista==='config'?'page':undefined} className={'aba'+(vista==='config'?' on':'')} onClick={()=>setVista('config')}>Ajustes</button>
       </nav>
       {xpState.modo&&<span className="xp">⚡{xpState.total}</span>}
     </header>
@@ -244,7 +244,7 @@ export default function App(){
         {capAtivo.heading&&<h3 className="cab">{capAtivo.heading}</h3>}
         <p className="versos">
           {capAtivo.verses.map(v=>
-            <span key={v.verse} className={'verso'+(dia.vers&&dia.vers[ref.ab+' '+ref.cap+'.'+v.verse]?' lido':'')+(ref.vers===v.verse?' foco':'')} onClick={()=>{toggleVerso(ref.ab,ref.cap,v.verse);if(ref.vers!==v.verse)vaiPara(ref.ab,ref.cap,v.verse,false)}}>
+            <span key={v.verse} className={'verso'+(dia.vers&&dia.vers[ref.ab+' '+ref.cap+'.'+v.verse]?' lido':'')+(ref.vers===v.verse?' foco':'')} role="button" tabIndex={0} aria-label={'Versículo '+v.verse} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}} onClick={()=>{toggleVerso(ref.ab,ref.cap,v.verse);if(ref.vers!==v.verse)vaiPara(ref.ab,ref.cap,v.verse,false)}}>
               <sup>{v.verse}</sup> {v.text}{' '}
             </span>)}
         </p>
@@ -252,8 +252,8 @@ export default function App(){
         <div className="rodapeCap">
           <button className="principal" onClick={concluiCap}>{dia.caps&&dia.caps[ref.ab+' '+ref.cap]?'✓ contado hoje':'Terminei este capítulo'}</button>
           <div className="navCap">
-            <button onClick={()=>{if(ref.cap>1)vaiPara(ref.ab,ref.cap-1,true);else if(LIVROS[idxL-1])vaiPara(LIVROS[idxL-1].ab,9999,true)}}>←</button>
-            <button onClick={()=>{const tem=texto&&texto.chapters.length>ref.cap;if(tem)vaiPara(ref.ab,ref.cap+1,true);else if(LIVROS[idxL+1])vaiPara(LIVROS[idxL+1].ab,1,true)}}>→</button>
+            <button aria-label="Capítulo anterior" onClick={()=>{if(ref.cap>1)vaiPara(ref.ab,ref.cap-1,true);else if(LIVROS[idxL-1])vaiPara(LIVROS[idxL-1].ab,9999,true)}}>←</button>
+            <button aria-label="Próximo capítulo" onClick={()=>{const tem=texto&&texto.chapters.length>ref.cap;if(tem)vaiPara(ref.ab,ref.cap+1,true);else if(LIVROS[idxL+1])vaiPara(LIVROS[idxL+1].ab,1,true)}}>→</button>
           </div>
         </div>
       </article>}
@@ -278,7 +278,7 @@ export default function App(){
         <h3>Lembrete diário</h3>
         <div className="linha">
           <label className="chave"><input type="checkbox" checked={lemb.ligado} onChange={e=>pedeLembrete(e.target.checked)}/><i/></label>
-          <input type="time" value={lemb.hora} onChange={e=>{const n={...lemb,hora:e.target.value};setLemb(n);ST.setJ('lemb',n)}}/>
+          <input aria-label="Hora do lembrete" type="time" value={lemb.hora} onChange={e=>{const n={...lemb,hora:e.target.value};setLemb(n);ST.setJ('lemb',n)}}/>
           <button className="mini" onClick={async()=>{if(await pedeLembrete(true))try{new Notification('🌱 Semeador',{body:'Tá funcionando! Te vejo na hora marcada 📖'})}catch(e){}}}>testar</button>
         </div>
         <p className="mudo">toca enquanto o app estiver aberto (instala na tela inicial pro celular). Notificação mesmo fechado vem depois.</p>
@@ -294,12 +294,12 @@ export default function App(){
       <h2>Buscar</h2>
       <p className="sub">em {tr.nome}{tr.lingua!=='Português'?' ('+tr.lingua+')':''}</p>
       <div className="linha">
-        <input placeholder="ex: amou o mundo" value={busca.q} onChange={e=>setBusca(b=>({...b,q:e.target.value}))} onKeyDown={e=>{if(e.key==='Enter')buscar()}}/>
+        <input aria-label="Buscar no texto" placeholder="ex: amou o mundo" value={busca.q} onChange={e=>setBusca(b=>({...b,q:e.target.value}))} onKeyDown={e=>{if(e.key==='Enter')buscar()}}/>
         <button className="principal" onClick={buscar}>Buscar</button>
       </div>
       {busca.buscando&&<p className="mudo">procurando…</p>}
       {busca.res&&<div className="resultados">{busca.res.map((r,i)=>
-        <div key={i} className="res" onClick={()=>{vaiPara(r.ab,r.cap,r.v,true);setVista('ler')}}>
+        <div key={i} className="res" role="button" tabIndex={0} onKeyDown={e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();e.currentTarget.click()}}} onClick={()=>{vaiPara(r.ab,r.cap,r.v,true);setVista('ler')}}>
           <b>{r.nome} {r.cap}:{r.v}</b><p>{r.t}</p></div>)}
         {!busca.res.length&&!busca.buscando&&<p className="mudo">resultados aparecem aqui</p>}
       </div>}
@@ -358,7 +358,7 @@ export default function App(){
         <h3>Leitura</h3>
         <label className="linha">
           <span>Tamanho da letra</span>
-          <input type="range" min="14" max="28" value={letra} onChange={e=>{setLetra(+e.target.value);ST.setJ('letra',+e.target.value)}}/>
+          <input aria-label="Tamanho da letra" type="range" min="14" max="28" value={letra} onChange={e=>{setLetra(+e.target.value);ST.setJ('letra',+e.target.value)}}/>
         </label>
         <label className="linha">
           <span>Letra de livro (serifada)</span>
