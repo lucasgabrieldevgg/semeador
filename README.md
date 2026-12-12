@@ -1,10 +1,18 @@
-# 🌱 Semeador
+[Leia em português](README.pt-BR.md)
+
+<div align="center">
+
+<img src="public/logo.svg" width="84" alt="Semeador logo" />
+
+# Semeador
+
+</div>
 
 [![testes](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml)
 
 **Read the Bible every day.** Multiple public-domain translations, personalized reading goal, streak, optional XP with a theme shop, and works offline. Install it on your phone (PWA — no APK download needed, the site itself becomes the app).
 
-## 🌐 Try it
+## Try it
 **https://semeador.vercel.app** — free, no account. Your reading data stays on your device (offline-first).
 
 ## Highlights
@@ -17,19 +25,13 @@
 
 All texts are public domain (source: [public-domain-bible-translations](https://github.com/FordhamRamFan/public-domain-bible-translations)). No copyrighted translations.
 
-## Dev
-```bash
-npm install
-npm run build && npm start   # texts are downloaded/minified at build
-npm test                     # core logic (meta, streak, XP anti-farm, shop)
-```
 
-Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg) 💜
+Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
 
-## Develop
+## Development
 ```bash
 npm ci
-npm test       # core suite (23 checks)
+npm test       # core suite (28 checks)
 npm run build  # refreshes the public-domain corpus (cached, no re-download) and builds
 ```
 CI runs tests + production build on every push (badge above).

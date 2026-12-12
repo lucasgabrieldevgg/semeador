@@ -195,7 +195,7 @@ export default function App(){
 
   return <div className={'app '+mod} style={{'--acc':capa.acc,'--letra':letra+'px'}}>
         <header className="topo">
-      <span className="marca">🌱 Semeador</span>
+      <span className="marca"><img src="/logo.svg" alt="" width="24" height="24"/><span>Semeador</span></span>
       <nav>
         <button className={'aba'+(vista==='ler'?' on':'')} onClick={()=>setVista('ler')}>Ler</button>
         <button className={'aba'+(vista==='hoje'?' on':'')} onClick={()=>setVista('hoje')}>Hoje{st>0&&<b> 🔥{st}</b>}</button>

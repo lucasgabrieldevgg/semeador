@@ -1,5 +1,5 @@
 
-.app{min-height:100vh;font-family:ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
+.app{min-height:100vh;font-family:'IBM Plex Sans',ui-sans-serif,system-ui,-apple-system,'Segoe UI',Roboto,sans-serif}
 .app.claro{--fundo:#fafaf9;--carta:#ffffff;--tx:#1c1917;--mut:#78716c;--borda:#e7e5e4;--suave:#f5f5f4}
 .app.escuro{--fundo:#0b0b0c;--carta:#161618;--tx:#ededed;--mut:#9b9b9b;--borda:#262628;--suave:#1d1d1f}
 .app{background:var(--fundo);color:var(--tx)}
@@ -122,3 +122,11 @@ html{scrollbar-color:var(--borda) transparent;scrollbar-width:thin}
 ::-webkit-scrollbar-track{background:transparent}
 ::-webkit-scrollbar-thumb{background:var(--borda);border-radius:8px;border:2px solid var(--fundo)}
 ::placeholder{color:var(--mut);opacity:.75}
+
+/* marca com logo SVG + micro-interações */
+.marca{display:inline-flex;align-items:center;gap:8px}
+.marca img{border-radius:6px;display:block}
+@media(max-width:640px){.marca{display:inline-flex}.marca>span{display:none}.marca img{width:22px;height:22px}}
+.cartao,.pagina{animation:fadeUpS .45s ease-out both}
+.aba,.mini,.principal,.escolha,.escolhe{transition:background-color .15s ease,border-color .15s ease,color .15s ease,transform .12s ease}
+.aba:active,.mini:active,.principal:active,.lv:active,.cap:active{transform:scale(.97)}

@@ -1,4 +1,13 @@
 node_modules/
 .next/
+out/
 public/texto/
 .vercel
+.env
+.env.*
+!.env.example
+next-env.d.ts
+*.log
+.DS_Store
+*.tsbuildinfo
+coverage/
