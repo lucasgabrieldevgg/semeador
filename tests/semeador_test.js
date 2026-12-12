@@ -1,5 +1,6 @@
 const C=require('../lib/core.js');
-const ok=(c,l)=>console.log((c?'✅':'❌')+' '+l);
+let falhas=0,total=0;
+const ok=(c,l)=>{total++;if(!c)falhas++;console.log((c?'✅':'❌')+' '+l);};
 const D=(caps,vers,xp)=>({caps:caps||{},vers:vers||{},xp:xp||{}});
 /* meta */
 ok(C.metaAlvo({tipo:'cap',quant:3})===3&&C.metaAlvo({tipo:'vers',quant:5})===5,'metaAlvo caps e versos');
@@ -59,3 +60,5 @@ ok(/:focus-visible\{[^}]*outline/.test(G),'globals: focus-visible');
 ok(/scrollbar-color/.test(G),'globals: scrollbar');
 ok(/::placeholder\{[^}]*--mut/.test(G),'globals: placeholder');
 console.log('\n✦ suíte Semeador core');
+console.log(`\nRESULTADO: ${total-falhas}/${total} checks passaram${falhas?' — '+falhas+' FALHA(S)':''}`);
+if(falhas)process.exitCode=1;
