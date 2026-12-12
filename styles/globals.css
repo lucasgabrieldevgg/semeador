@@ -283,3 +283,13 @@ html.anim-pending:not(.anim-ready) .cartao{animation-play-state:paused}
   .topo::after{transform:scaleX(1)}
   .pagina::before{animation:none!important;transform:scaleX(1)}
 }
+
+/* vida visível, reforço (prova t0/t2 pediu diferença óbvia): uma
+   folhinha viaja pelo caule do topo, caule com brilho e logo maior. */
+.topo::after{height:4px;box-shadow:0 1px 8px color-mix(in srgb,var(--acc) 55%,transparent)}
+.topo::before{content:"";position:absolute;left:0;bottom:-5px;width:12px;height:12px;z-index:1;
+  border-radius:0 99px 0 99px;background:#4ade80;box-shadow:0 2px 8px rgba(22,163,74,.55);
+  animation:sem-folha-viaja 3.6s ease-in-out infinite alternate;pointer-events:none}
+@keyframes sem-folha-viaja{from{transform:translateX(2px) rotate(-14deg)}to{transform:translateX(calc(100vw - 16px)) rotate(24deg)}}
+@media(max-width:640px){.marca img{width:34px;height:34px}}
+@media (prefers-reduced-motion:reduce){.topo::before{animation:none!important}}
