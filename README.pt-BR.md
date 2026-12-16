@@ -8,7 +8,7 @@
 
 </div>
 
-[![testes](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml)
+[![testes](https://github.com/lucsdevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/semeador/actions/workflows/ci.yml)
 
 **Leia a Bíblia todo dia.** Várias traduções em domínio público, meta de leitura personalizada, ofensiva, XP opcional com loja de temas, e funciona offline. Instala no celular (PWA — sem baixar APK: o site vira o app na sua tela inicial).
 
@@ -26,7 +26,7 @@
 Todos os textos são de domínio público (fonte: [public-domain-bible-translations](https://github.com/FordhamRamFan/public-domain-bible-translations)). Nada de tradução de editora.
 
 
-Feito por [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
+Feito por [lucsdevgg](https://github.com/lucsdevgg)
 
 ## Desenvolvimento
 ```bash
