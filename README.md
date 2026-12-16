@@ -8,7 +8,7 @@
 
 </div>
 
-[![tests](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucasgabrieldevgg/semeador/actions/workflows/ci.yml)
+[![tests](https://github.com/lucsdevgg/semeador/actions/workflows/ci.yml/badge.svg)](https://github.com/lucsdevgg/semeador/actions/workflows/ci.yml)
 
 **Read the Bible every day.** Multiple public-domain translations, personalized reading goal, streak, optional XP with a theme shop, and works offline. Install it on your phone (PWA — no APK download needed, the site itself becomes the app).
 
@@ -26,7 +26,7 @@
 All texts are public domain (source: [public-domain-bible-translations](https://github.com/FordhamRamFan/public-domain-bible-translations)). No copyrighted translations.
 
 
-Made by [lucasgabrieldevgg](https://github.com/lucasgabrieldevgg)
+Made by [lucsdevgg](https://github.com/lucsdevgg)
 
 ## Development
 ```bash
