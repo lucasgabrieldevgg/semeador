@@ -2,6 +2,7 @@ import {Html,Head,Main,NextScript} from 'next/document';
 export default function Document(){
   return <Html lang="pt-BR">
     <Head>
+      <title>Semeador — Leia a Bíblia todo dia</title>
       <meta name="theme-color" content="#14532d"/>
       <link rel="icon" type="image/svg+xml" href="/logo.svg"/>
       <link rel="icon" href="/icones/alvor-192.png"/>

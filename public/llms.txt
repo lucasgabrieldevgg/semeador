@@ -1,0 +1,7 @@
+# Sower
+
+> Read the Bible every day: public-domain translations, reading goal, streak, offline PWA.
+
+- Site: https://sower-lucsdevgg.vercel.app
+- Source: https://github.com/lucsdevgg/sower
+- Privacy: https://sower-lucsdevgg.vercel.app/privacy.html
